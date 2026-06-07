@@ -24,14 +24,6 @@ namespace PurchaseVendorAPI
             return Ok(purchases);
         }
 
-        // get all purchases by vendor name
-        [HttpGet("{vendorName}")]
-        public ActionResult<IEnumerable<PurchaseVendorModels.Purchase>> GetByVendorName(string vendorName)
-        {
-            var purchases = _purchaseService.PurchaseFromVendor(vendorName);
-            return Ok(purchases);
-        }
-
         // by id
         [HttpGet("{id:guid}")]
         public ActionResult<PurchaseVendorModels.Purchase> GetById(Guid id)
@@ -108,6 +100,7 @@ namespace PurchaseVendorAPI
 
             var updatedPurchase = new PurchaseVendorModels.Purchase
             {
+                ProductID = id,
                 PurchaseVndr = purchase.PurchaseVndr,
                 PurchaseName = purchase.PurchaseName,
                 PurchaseQty = purchase.PurchaseQty,

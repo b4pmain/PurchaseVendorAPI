@@ -99,6 +99,7 @@ namespace PurchaseVendorAPI.Controllers
 
             var updatedVendor = new PurchaseVendorModels.Vendor
             {
+                VendorID = id,
                 VendorName = vendor.VendorName,
                 VendorDescription = vendor.VendorDescription,
                 ContactPhone = vendor.ContactPhone,
