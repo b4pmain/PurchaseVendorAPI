@@ -17,10 +17,10 @@ namespace PurchaseVendorAPI.Controllers
 
         // get all bendors
         [HttpGet]
-        public ActionResult<IEnumerable<PurchaseVendorModels.Vendor>> GetAllPurchases()
+        public ActionResult<IEnumerable<PurchaseVendorModels.Vendor>> GetAllVendors()
         {
-            var purchases = _vendorService.GetVendors();
-            return Ok(purchases);
+            var vendors = _vendorService.GetVendors();
+            return Ok(vendors);
         }
 
         // get vendor by id
@@ -112,7 +112,7 @@ namespace PurchaseVendorAPI.Controllers
                 return Conflict("Failed Updating Vendor Info");
             }
 
-            return Ok("Successfully Vendor Purchase Info");
+            return Ok("Successfully Updated Vendor Info");
         }
 
         //update by vendorname
