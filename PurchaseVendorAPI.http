@@ -1,0 +1,6 @@
+@PurchaseVendorAPI_HostAddress = http://localhost:5014
+
+GET {{PurchaseVendorAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

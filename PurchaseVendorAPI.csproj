@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="PurchaseVendorAppService">
+      <HintPath>E:\VisualStudio\CRUDPurchaseCRUDVendor\PurchaseVendorAppService\bin\Debug\net10.0\PurchaseVendorAppService.dll</HintPath>
+    </Reference>
+    <Reference Include="PurchaseVendorDataService">
+      <HintPath>E:\VisualStudio\CRUDPurchaseCRUDVendor\PurchaseVendorAppService\bin\Debug\net10.0\PurchaseVendorDataService.dll</HintPath>
+    </Reference>
+    <Reference Include="PurchaseVendorModels">
+      <HintPath>E:\VisualStudio\CRUDPurchaseCRUDVendor\PurchaseVendorAppService\bin\Debug\net10.0\PurchaseVendorModels.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
