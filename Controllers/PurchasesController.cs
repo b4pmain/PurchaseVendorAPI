@@ -124,40 +124,6 @@ namespace PurchaseVendorAPI
             return Ok("Successfully Updated Purchase Info");
         }
 
-        //update by name
-        [HttpPatch("{purchaseName}")]
-        public IActionResult UpdatePurchaseByName(string purchaseName, [FromBody] Models.PurchaseModel purchase)
-        {
-            if (purchase == null)
-            {
-                return BadRequest("Please fill out the following fields.");
-            }
-
-            var existingPurchase = _purchaseService.PurGetByPurchaseName(purchaseName);
-
-            if (existingPurchase == null)
-            {
-                return NotFound();
-            }
-
-            var updatedPurchase = new PurchaseVendorModels.Purchase
-            {
-                PurchaseVndr = purchase.PurchaseVndr,
-                PurchaseName = purchase.PurchaseName,
-                PurchaseQty = purchase.PurchaseQty,
-                PurchaseDate = purchase.PurchaseDate
-            };
-
-            var isSuccess = _purchaseService.ChangePur(updatedPurchase);
-
-            if (!isSuccess)
-            {
-                return Conflict("Purchase failed to update.");
-            }
-
-            return Ok("Successfully Updated Purchase Info");
-        }
-
         // deleting by guid
         [HttpDelete("{id:guid}")]
         public IActionResult DeletePurchase(Guid id)

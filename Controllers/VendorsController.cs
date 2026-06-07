@@ -115,40 +115,6 @@ namespace PurchaseVendorAPI.Controllers
             return Ok("Successfully Updated Vendor Info");
         }
 
-        //update by vendorname
-        [HttpPatch("{vendorName}")]
-        public IActionResult UpdateVendorByName(string vendorName, [FromBody] Models.VendorModel vendor)
-        {
-            if (vendor == null)
-            {
-                return BadRequest("Please fill out the following fields.");
-            }
-
-            var existingVendor = _vendorService.GetVendorByName(vendorName);
-
-            if (existingVendor == null)
-            {
-                return NotFound();
-            }
-
-            var updatedVendor = new PurchaseVendorModels.Vendor
-            {
-                VendorName = vendor.VendorName,
-                VendorDescription = vendor.VendorDescription,
-                ContactPhone = vendor.ContactPhone,
-                ContactEmail = vendor.ContactEmail
-            };
-
-            var isSuccess = _vendorService.ChangeInfo(updatedVendor);
-
-            if (!isSuccess)
-            {
-                return Conflict("Failed Updating Vendor Info");
-            }
-
-            return Ok("Successfully Updated Vendor Info");
-        }
-
         //delete by guid
 
         [HttpDelete("{id:guid}")]
